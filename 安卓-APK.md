@@ -1,5 +1,23 @@
 # 安卓 APK
 
+## 给普通用户：用安装引导页
+
+非开发者不必读下面的打包细节。手机浏览器打开安装引导页：
+
+**<https://prog-tsunmi.github.io/python-course/install.html>**
+
+它会自动识别手机品牌与 Android 版本，直接给出你这一台机器的路径：
+
+1. 点「下载 APK」，得到 `python-course-<版本>-debug.apk`（v1.9.2 为 5,296,651 字节）
+2. 按页面给出的品牌路径允许「安装未知应用」（Android 14 起按来源逐个授权）
+3. 小米 / 华为 / 荣耀还需先退出「纯净模式」
+4. Play Protect 提示「未识别应用」时选「更多详情 → 仍要安装」
+5. 首次打开会下载 Pyodide（约 10 MB），之后可离线做题
+
+微信 / QQ 内置浏览器无法直接下载，需要点右上角「…」→「在浏览器打开」。装不上时的排查表（解析包错误、应用未安装、被安全中心拦截等）也在该页面。
+
+**升级前必须先导出进度**：每次 CI 构建都会重新生成 debug 证书，签名因此每版不同，覆盖安装会提示「应用未安装」，只能卸载重装，而卸载会清空 App 里的学习记录。正确顺序：旧版「导出进度」→ 卸载 → 装新版 → 「导入进度」。
+
 ## 打包方式
 
 项目用 **Capacitor WebView 壳**打包，不是把教程改写成原生 Android：App 里跑的仍是同一个静态站点，进度、笔记、错题、考试记录保存在 App 沙盒的 `localStorage`。
@@ -28,7 +46,7 @@ npm run android:apk
 
 ## 重要限制
 
-- **debug 签名**：Release 里的 APK 用 Android 默认 debug keystore 签名，`android:debuggable` 为真，面向个人安装与内测，**不适合**公开分发或处理敏感数据
+- **debug 签名**：Release 里的 APK 用 Android 默认 debug keystore 签名（证书 `CN=Android Debug`，由构建机当场生成），`android:debuggable` 为真，面向个人安装与内测，**不适合**公开分发或处理敏感数据；证书每版不同，这也是「应用未安装」的根因
 - **首次运行需联网**：需要下载 Pyodide（约 10 MB）。想完全离线要预装 Pyodide 与 pandas / BeautifulSoup，体积会显著变大
 - **用本机 Python 跑的内容仍跑不了**：`input()`、`sqlite3`、真实网络请求、matplotlib 绘图、真实多线程，与网页端限制一致
 - **导出进度**：App 内会调系统分享面板存 JSON 或发给其他 App；导入走系统文件选择器
