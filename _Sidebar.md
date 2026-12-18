@@ -17,4 +17,5 @@
 - [[多语言与文档]]
 
 ---
-[在线站点](https://prog-tsunmi.github.io/python-course/) · [源码](https://github.com/Prog-Tsunmi/python-course)
+[在线站点](https://prog-tsunmi.github.io/python-course/)
+[源码仓库](https://github.com/Prog-Tsunmi/python-course)
